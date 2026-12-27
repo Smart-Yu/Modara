@@ -1,0 +1,85 @@
+.usage-wrap {
+  font-size: 12px;
+  margin-top: 9px;
+}
+.usage-wrap .texture-impact {
+  font-size: 13px;
+  color: var(--accent);
+  height: 28px;
+}
+.usage-wrap .texture-impact:hover {
+  background: none;
+  text-decoration: underline;
+}
+.texture-uses {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin: 5px 0;
+}
+.texture-uses > b {
+  font-weight: 550;
+  color: var(--ink);
+}
+.texture-uses-list {
+  max-height: 180px;
+  overflow: auto;
+  margin-top: 6px;
+}
+.texture-uses-list button {
+  display: flex;
+  text-align: left;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+  padding: 7px 5px;
+}
+.texture-uses-list button:hover {
+  background: var(--soft);
+}
+.texture-uses-list button span {
+  flex: 1;
+  min-width: 0;
+}
+.texture-uses-list strong,
+.texture-uses-list small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.texture-uses-list strong {
+  font-weight: 550;
+  font-size: 13px;
+}
+.texture-uses-list small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.texture-uses-list em {
+  font-size: 11px;
+  font-style: normal;
+  color: var(--accent);
+}
+.texture-uses > p,
+.texture-dialog .texture-uses > p {
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 5px 0 0;
+  word-break: normal;
+}
+.usage-wrap .use-limited,
+.usage-wrap [role='alert'] {
+  color: var(--danger);
+}
+.texture-dialog:has(.texture-uses) .map-image {
+  height: min(30vh, 270px);
+}
+.usage-wrap > small {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}

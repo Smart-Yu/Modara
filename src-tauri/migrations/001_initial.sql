@@ -1,0 +1,13 @@
+-- The original Windows demo used this schema with PRAGMA user_version = 1.
+CREATE TABLE IF NOT EXISTS projects (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, root TEXT NOT NULL,
+  demo INTEGER DEFAULT 0, offline INTEGER DEFAULT 0
+);
+CREATE UNIQUE INDEX IF NOT EXISTS roots ON projects(root) WHERE root <> '';
+CREATE TABLE IF NOT EXISTS models (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  name TEXT NOT NULL, path TEXT NOT NULL, relative TEXT NOT NULL, format TEXT NOT NULL,
+  bytes INTEGER NOT NULL, mtime INTEGER NOT NULL, favorite INTEGER NOT NULL DEFAULT 0, tags TEXT DEFAULT '[]',
+  missing INTEGER DEFAULT 0, viewed INTEGER DEFAULT 0, rank INTEGER NOT NULL DEFAULT 0, UNIQUE(project_id,path)
+);
+CREATE INDEX IF NOT EXISTS model_project ON models(project_id);

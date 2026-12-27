@@ -1,0 +1,232 @@
+.tabs button small {
+  font-size: 11px;
+  margin-left: 6px;
+  opacity: 0.76;
+}
+.texture-toggle {
+  padding: 0 9px;
+}
+.texture-toggle.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.asset-category,
+.game-stats,
+.map-detail,
+.map-owner,
+.texture-stats,
+.texture-stats label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.asset-category {
+  justify-content: space-between;
+  padding: 12px 0 6px;
+  color: var(--secondary);
+  font-size: 12px;
+}
+.asset-category select {
+  font: inherit;
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: 5px 6px;
+}
+.asset-extra {
+  font-size: 12px;
+  color: var(--muted);
+}
+.asset-extra h4 {
+  font-size: 13px;
+  margin: 12px 0 6px;
+  color: var(--ink);
+}
+.game-stats {
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  padding-block: 6px;
+}
+.game-stats b {
+  font-weight: 600;
+  color: var(--ink);
+  margin-left: 3px;
+}
+.map-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 12px;
+  gap: 6px;
+  border-radius: var(--radius);
+}
+.map-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.map-link {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 5px;
+  border-radius: var(--radius);
+}
+.map-link:hover {
+  background: var(--soft);
+}
+.map-link .map-image {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  font-size: 0;
+}
+.map-link span + span {
+  min-width: 0;
+}
+.map-link b,
+.map-link small,
+.texture-card b,
+.texture-card small,
+.map-owner > span,
+.texture-dialog h2 span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  max-width: 100%;
+}
+.map-link b {
+  color: var(--ink);
+  font-weight: 550;
+}
+.map-link small {
+  font-size: 11px;
+}
+.texture-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.texture-scroll {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--inset) 24px;
+}
+.texture-stats {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 10px var(--inset) 16px;
+}
+.texture-stats strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+.texture-stats label {
+  gap: 6px;
+  margin-left: auto;
+  background: var(--soft);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+}
+.texture-stats input {
+  width: 166px;
+}
+.texture-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px 16px;
+}
+.texture-card {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 3px;
+  border-radius: var(--radius);
+}
+.texture-card .map-image {
+  aspect-ratio: 1.3;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 8px;
+}
+.texture-card .map-image img {
+  filter: drop-shadow(0 1px 3px #0001);
+}
+.texture-card:hover {
+  color: var(--accent);
+}
+.texture-card:hover .map-image {
+  outline: 2px solid var(--accent);
+}
+.texture-card small {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.texture-dialog {
+  width: min(590px, 86vw);
+}
+.texture-dialog h2 button {
+  margin-left: auto;
+}
+.texture-dialog .map-image {
+  height: min(440px, 49vh);
+  padding: 12px;
+}
+.map-detail {
+  padding: 12px 0 6px;
+}
+.map-detail span {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.texture-dialog p {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.map-owner {
+  margin-top: 16px;
+}
+.map-owner > span {
+  flex: 1;
+}
+@container (max-width:959px) {
+  .inspector .asset-extra,
+  .inspector .asset-category {
+    display: none;
+  }
+  .tabs button small {
+    margin-left: 4px;
+  }
+  .texture-toggle {
+    font-size: 12px;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+}
+
+.veil:has(.texture-dialog) {
+  z-index: 125;
+}
+.fd-info .asset-category {
+  padding-bottom: 0;
+}
+.fd-info .asset-extra {
+  margin-top: 12px;
+}
+.fd-info .asset-extra h4 {
+  font-size: 14px;
+}
+.fd-info .map-link {
+  gap: 10px;
+}

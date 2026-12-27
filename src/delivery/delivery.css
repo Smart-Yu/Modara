@@ -1,0 +1,124 @@
+.asset-header .delivery-open {
+  flex-shrink: 0;
+  margin-inline: 6px;
+}
+.dialog.delivery {
+  width: min(500px, 94vw);
+  --pad: 25px;
+}
+.delivery h2 {
+  margin-bottom: 10px;
+}
+.dialog.delivery h3,
+.dialog.delivery label {
+  display: flex;
+  font-size: 13px;
+  font-weight: 600;
+  align-items: center;
+  justify-content: space-between;
+  margin: 19px 0 8px;
+}
+.delivery-asset {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--secondary);
+}
+.delivery-asset strong {
+  color: var(--ink);
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.delivery-asset span {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.dialog.delivery p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+.target-pills {
+  background: var(--soft);
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr 1fr;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--line);
+}
+.target-pills button {
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  padding: 7px 1px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.target-pills button:hover {
+  color: var(--accent);
+}
+.target-pills button[aria-pressed='true'] {
+  background: var(--paper);
+  box-shadow: 0 1px 3px #0001;
+  color: var(--accent);
+  font-weight: 650;
+}
+.delivery select {
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+}
+.delivery-review ul {
+  max-height: 155px;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.delivery-review li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: var(--secondary);
+}
+.delivery-review li span {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.delivery-review h3 span,
+.delivery-review small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.delivery-review li svg {
+  color: var(--accent);
+}
+.delivery-done {
+  margin-top: 22px;
+}
+.delivery-done code {
+  margin: 14px 0;
+  display: block;
+  user-select: text;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--soft);
+  color: var(--secondary);
+  font-size: 12px;
+}
+.dialog.delivery .delivery-alert {
+  color: var(--danger);
+}
+.veil:has(> .delivery) {
+  z-index: 200;
+}

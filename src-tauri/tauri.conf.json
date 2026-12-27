@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Modara",
+  "identifier": "studio.forma.desktop",
+  "version": "1.0.0",
+  "build": {
+    "beforeDevCommand": "npm run dev:ui",
+    "devUrl": "http://127.0.0.1:1420",
+    "frontendDist": "../dist",
+    "beforeBuildCommand": "npm run build:ui"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "模栈 Modara · 本地三维资产工作台",
+        "width": 1390,
+        "height": 895,
+        "minWidth": 900,
+        "minHeight": 610,
+        "center": true,
+        "resizable": true,
+        "dragDropEnabled": true,
+        "backgroundColor": "#ffffff"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data: model: http://model.localhost; connect-src 'self' ipc: http://ipc.localhost model: http://model.localhost blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; worker-src 'self' blob:; frame-src 'none'; base-uri 'none'",
+      "capabilities": [
+        {
+          "identifier": "forma-local",
+          "description": "Local window events only",
+          "windows": ["main"],
+          "permissions": ["core:event:default"]
+        }
+      ]
+    }
+  },
+  "bundle": {
+    "active": false,
+    "publisher": "Modara",
+    "icon": [
+      "icons/forma-32.png",
+      "icons/forma-128.png",
+      "icons/forma-256.png",
+      "icons/forma.icns",
+      "icons/forma.ico"
+    ]
+  }
+}

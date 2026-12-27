@@ -1,0 +1,98 @@
+{
+  "name": "桌面物件",
+  "description": "练习样品整理、部件归类和导出。",
+  "workflow": "general",
+  "assets": [
+    {
+      "name": "相机",
+      "tags": ["模型"],
+      "favorite": true,
+      "cover": "samples/camera.jpg",
+      "files": [
+        {
+          "source": "samples/camera.glb",
+          "path": "模型/相机.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "头戴耳机",
+      "tags": ["模型"],
+      "favorite": false,
+      "cover": "samples/headphones.jpg",
+      "files": [
+        {
+          "source": "samples/headphones.glb",
+          "path": "模型/头戴耳机.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "键盘",
+      "tags": ["模型"],
+      "favorite": false,
+      "cover": "samples/keyboard.jpg",
+      "files": [
+        {
+          "source": "samples/keyboard.glb",
+          "path": "模型/键盘.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "手环",
+      "tags": ["模型"],
+      "favorite": false,
+      "cover": "samples/bracelet.jpg",
+      "files": [
+        {
+          "source": "samples/bracelet.glb",
+          "path": "模型/手环.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "曲面结构",
+      "tags": ["参考"],
+      "favorite": false,
+      "cover": "samples/knot.jpg",
+      "files": [
+        {
+          "source": "samples/knot.glb",
+          "path": "参考/曲面结构.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "桌面机器人",
+      "tags": ["模型"],
+      "favorite": false,
+      "cover": "samples/robot.jpg",
+      "files": [
+        {
+          "source": "samples/robot.glb",
+          "path": "模型/桌面机器人.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "黑胶唱机",
+      "tags": ["模型"],
+      "favorite": false,
+      "cover": "samples/deck.jpg",
+      "files": [
+        {
+          "source": "samples/deck.glb",
+          "path": "模型/黑胶唱机.glb",
+          "role": "export"
+        }
+      ]
+    }
+  ]
+}

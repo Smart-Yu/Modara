@@ -1,0 +1,267 @@
+.fv-viewer {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--stage);
+  color: var(--secondary);
+  user-select: none;
+}
+
+.fv-viewer:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+.fv-stage,
+.fv-stage canvas,
+.fv-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fv-stage,
+.fv-picture,
+.fv-notice {
+  position: absolute;
+  inset: 0;
+}
+.fv-stage canvas {
+  cursor: grab;
+  /* The WebGL canvas is transparent. Lift the floor just enough to separate contact shadows. */
+  background: color-mix(in srgb, var(--stage) 86%, var(--studio));
+}
+/* The renderer uses a fixed dark wire color, even in dark themes. */
+.fv-viewer[data-wireframe='true'] canvas {
+  background: var(--studio);
+}
+.fv-stage canvas:active {
+  cursor: grabbing;
+}
+.fv-picture {
+  object-fit: contain;
+}
+.fv-notice,
+.fv-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--secondary);
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+}
+.fv-notice {
+  padding: 16px;
+  color: var(--ink);
+}
+.fv-notice svg {
+  color: var(--secondary);
+}
+.fv-spin,
+.fd-spinner {
+  animation: fv-spin 1s linear infinite;
+}
+@keyframes fv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.fv-tools,
+.fv-note {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(12px, 3%, 24px);
+  transform: translateX(-50%);
+  background: var(--paper);
+  box-shadow: var(--shadow-popup);
+  border-radius: var(--radius-lg);
+}
+.fv-note {
+  padding: 8px 14px;
+  width: max-content;
+  max-width: 90%;
+}
+.fv-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+}
+.fv-tools:empty {
+  display: none;
+}
+.fv-divider {
+  height: 20px;
+  width: 1px;
+  background: var(--line);
+  margin: 0 4px;
+}
+.fv-tools .fv-tool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  color: var(--secondary);
+}
+.fv-tools .fv-tool:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.fv-tools .fv-tool[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.fv-tool::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, 3px);
+  opacity: 0;
+  background: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 5px 9px;
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+.fv-tool:is(:hover, :focus-visible)::after {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  transition-delay: 0.28s;
+}
+@media (pointer: coarse) {
+  .fv-tools .fv-tool {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fv-tool::after {
+    transition: none;
+  }
+  .fv-spin,
+  .fd-spinner {
+    animation: none;
+  }
+}
+
+.fv-viewer {
+  container-type: inline-size;
+}
+.fv-player {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(66px, calc(3% + 54px), 78px);
+  width: min(94%, 560px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 6px 9px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  box-shadow: var(--shadow-popup);
+  border-radius: var(--radius-lg);
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.fv-player button {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+.fv-player button:hover,
+.fv-player select:hover {
+  background: var(--hover);
+}
+.fv-player button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.fv-player .fv-play {
+  color: var(--paper);
+  background: var(--accent);
+  border-radius: 50%;
+}
+.fv-player .fv-play:hover {
+  background: var(--accent);
+  filter: brightness(0.94);
+}
+.fv-player select {
+  max-width: 24%;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  height: 28px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.fv-player option {
+  color: var(--ink);
+  background: var(--paper);
+}
+.fv-player .fv-speed {
+  flex-shrink: 0;
+  max-width: 58px;
+}
+.fv-player input {
+  width: 0;
+  min-width: 32px;
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 4px;
+}
+.fv-player span,
+.fv-player output {
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary);
+  font-size: 11px;
+}
+@container (max-width:500px) {
+  .fv-player {
+    gap: 6px;
+  }
+  .fv-player span {
+    display: none;
+  }
+}
+@container (max-width:380px) {
+  .fv-player output {
+    display: none;
+  }
+  .fv-player select {
+    max-width: 23%;
+  }
+}
+.fv-sidecar-warning {
+  position: absolute;
+  top: 53px;
+  left: 17px;
+  background: var(--paper);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--danger);
+}

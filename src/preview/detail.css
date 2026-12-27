@@ -1,0 +1,375 @@
+.fd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  -webkit-app-region: no-drag;
+}
+.fd-dialog {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  outline: none;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.fd-dialog :is(h2, h3, dl, dd, p) {
+  margin: 0;
+}
+.fd-dialog h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.fd-dialog button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.fd-dialog .fd-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: var(--secondary);
+}
+.fd-dialog .fd-icon:enabled:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+.fd-preview {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  background: var(--stage);
+}
+.fd-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.fd-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  background: var(--studio);
+}
+.fd-fallback span,
+.fd-format,
+.fd-navigate {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--secondary);
+}
+.fd-fallback span {
+  gap: 8px;
+  padding: 8px 12px;
+  bottom: 20px;
+}
+.fd-format {
+  top: var(--fd-padding);
+  left: var(--fd-padding);
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+.fd-format svg {
+  color: var(--accent);
+}
+.fd-position {
+  font-size: 12px;
+  padding-inline: 4px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.fd-position strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.fd-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+}
+.fd-tag span,
+.fd-properties dd {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fd-dialog .fd-favorite[aria-pressed='true'],
+.fd-dialog .fd-favorite:enabled:hover {
+  color: var(--heart);
+}
+.fd-info {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: var(--fd-padding);
+}
+.fd-name button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  text-align: left;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: normal;
+}
+.fd-name span {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.fd-name svg {
+  color: var(--muted);
+}
+.fd-name button:hover,
+.fd-name button:hover svg {
+  color: var(--accent);
+}
+.fd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.fd-tags .fd-add,
+.fd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  height: 26px;
+}
+.fd-tag {
+  padding: 0 2px 0 8px;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--soft);
+  color: var(--secondary);
+}
+.fd-tag button {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  color: var(--muted);
+}
+.fd-tag button:hover {
+  color: var(--danger);
+  background: var(--paper);
+}
+.fd-tags .fd-add {
+  color: var(--accent);
+  padding: 0 4px;
+}
+.fd-tags .fd-add:hover,
+.fd-path button:hover {
+  background: var(--accent-soft);
+}
+.fd-input {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 1px solid var(--focus);
+  border-radius: var(--radius);
+  padding: 3px 4px 3px 12px;
+}
+.fd-input .fd-icon {
+  width: 28px;
+  height: 28px;
+}
+.fd-input .fd-icon:first-of-type {
+  color: var(--accent);
+}
+.fd-dialog .fd-input input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  padding: 0;
+  outline: none;
+  user-select: text;
+}
+.fd-input:focus-within {
+  outline: 1px solid var(--focus);
+}
+.fd-dialog .fd-hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+.fd-dialog .fd-warning {
+  margin-top: 16px;
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--danger) 6%, var(--paper));
+  color: var(--danger);
+}
+.fd-dialog .fd-geometry,
+.fd-properties,
+.fd-path {
+  margin-top: var(--fd-padding);
+  padding-top: var(--fd-padding);
+  border-top: 1px solid var(--line);
+}
+.fd-geometry {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.fd-geometry > div {
+  flex: 1;
+}
+.fd-geometry dt {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.fd-geometry dd {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  user-select: text;
+}
+.fd-properties dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 16px;
+  margin-top: 16px;
+}
+.fd-properties dt {
+  color: var(--muted);
+}
+.fd-properties dd {
+  text-align: right;
+  user-select: text;
+}
+.fd-path > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fd-path button {
+  gap: 6px;
+  color: var(--accent);
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+.fd-path textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  field-sizing: content;
+  resize: none;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--secondary);
+  background: var(--soft);
+  overflow-wrap: anywhere;
+  user-select: text;
+  scrollbar-width: thin;
+}
+.fd-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: none;
+  gap: 8px;
+  padding: 16px var(--fd-padding);
+  border-top: 1px solid var(--line);
+}
+.fd-actions button {
+  height: 36px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius);
+}
+.fd-reveal {
+  border: 1px solid var(--line);
+}
+.fd-reveal:hover {
+  background: var(--soft);
+}
+.fd-open {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.fd-open:enabled:hover {
+  background: var(--accent-hover);
+}
+@media (max-height: 720px), (max-width: 840px) {
+  .fd-properties dl {
+    row-gap: 8px;
+    margin-top: 12px;
+  }
+  .fd-actions {
+    padding-block: 12px;
+  }
+}
+@media (max-height: 680px) {
+  .fd-info {
+    padding-block: 12px;
+  }
+  .fd-dialog .fd-geometry,
+  .fd-properties,
+  .fd-path {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .fd-tags,
+  .fd-properties dl {
+    margin-top: 8px;
+  }
+  .fd-path textarea {
+    padding-block: 6px;
+    margin-top: 4px;
+  }
+}
+@media (pointer: coarse) {
+  .fd-dialog .fd-icon,
+  .fd-tag button,
+  .fd-actions button,
+  .fd-path button,
+  .fd-tags .fd-add,
+  .fd-tag {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

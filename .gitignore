@@ -1,0 +1,56 @@
+# Local installations and build products
+/.tools/
+/.build/
+/node_modules/
+/dist/
+/artifacts/
+/coverage/
+/src-tauri/gen/
+target/
+*.exe
+*.log
+*.zip
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+*.modara.json
+.modara/
+
+# User libraries and WebView data
+Forma-data/
+*.WebView2/
+*.sqlite*
+*.db*
+.env
+.env.*
+!.env.example
+
+# Local editors
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Keep internal material and repository backups out of version control.
+/docs/
+/.local-backups/
+*.bundle
+*.doc
+*.docx
+*.pdf
+*.mdx
+*.md
+*需求*.txt
+*实现记录*.txt
+*开发记录*.txt
+*[Pp][Rr][Dd]*.txt
+
+# Only reviewed user-facing Markdown is public.
+!/README.md
+!/使用说明.md
+!/guides/Quick-Start.md
+!/guides/目录找回.md
+!/guides/制作工具接入.md
+!/guides/工作模式与引擎交付.md
+!/guides/增量接收.md

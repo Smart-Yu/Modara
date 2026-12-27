@@ -1,0 +1,84 @@
+{
+  "name": "赤焰骑士 · 动作测试",
+  "description": "角色与动作制作。对照源工程和导出版本，检查贴图与骨骼。",
+  "workflow": "character",
+  "assets": [
+    {
+      "name": "赤焰骑士",
+      "tags": ["整身", "骑士"],
+      "favorite": false,
+      "cover": "game/knight.webp",
+      "files": [
+        {
+          "source": "studio/SK_RedKnight.fbx",
+          "path": "Knight/SK_RedKnight.fbx",
+          "role": "export"
+        },
+        {
+          "source": "studio/RedKnight.blend",
+          "path": "Knight/RedKnight.blend",
+          "role": "source"
+        },
+        {
+          "source": "studio/RedKnight.ma",
+          "path": "Knight/RedKnight.ma",
+          "role": "source"
+        },
+        {
+          "source": "studio/RedKnight.3ds",
+          "path": "Knight/RedKnight.3ds",
+          "role": "other"
+        },
+        {
+          "source": "studio/SK_RedKnight.glb",
+          "path": "Knight/SK_RedKnight.glb",
+          "role": "export"
+        },
+        {
+          "source": "knight/T_Knight_BaseColor.png",
+          "path": "Knight/T_Knight_BaseColor.png",
+          "role": "texture"
+        }
+      ]
+    },
+    {
+      "name": "霜蓝长剑",
+      "tags": ["配饰", "武器"],
+      "favorite": true,
+      "cover": "game/sword.webp",
+      "files": [
+        {
+          "source": "game/sword.glb",
+          "path": "道具/霜蓝长剑.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "星辉法师",
+      "tags": ["整身", "法师"],
+      "favorite": true,
+      "cover": "game/mage.webp",
+      "files": [
+        {
+          "source": "game/mage.glb",
+          "path": "角色/星辉法师.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "符石守卫",
+      "tags": ["整身", "守卫"],
+      "favorite": false,
+      "cover": "game/golem.webp",
+      "files": [
+        {
+          "source": "game/golem.glb",
+          "path": "角色/符石守卫.glb",
+          "role": "export"
+        }
+      ]
+    }
+  ]
+}

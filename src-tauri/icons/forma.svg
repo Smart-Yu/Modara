@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>模栈 · Modara</title>
+  <defs>
+    <!-- Continuous corners, with space outside the tile for its contact shadow. -->
+    <path id="tile" d="M358 92H666C757 92 801 94 841 116C870 132 892 154 908 183C930 223 932 267 932 358V666C932 757 930 801 908 841C892 870 870 892 841 908C801 930 757 932 666 932H358C267 932 223 930 183 908C154 892 132 870 116 841C94 801 92 757 92 666V358C92 267 94 223 116 183C132 154 154 132 183 116C223 94 267 92 358 92Z"/>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#deddd9"/>
+      <stop offset=".08" stop-color="#f8f7f3"/>
+      <stop offset=".64" stop-color="#e8e6e2"/>
+      <stop offset=".93" stop-color="#d4d1cb"/>
+      <stop offset="1" stop-color="#b9b6b1"/>
+    </linearGradient>
+    <radialGradient id="porcelain" cx=".32" cy=".06" r="1.13">
+      <stop stop-color="#fffefa"/>
+      <stop offset=".48" stop-color="#faf9f5"/>
+      <stop offset=".86" stop-color="#f4f2ee"/>
+      <stop offset="1" stop-color="#e5e3df"/>
+    </radialGradient>
+    <linearGradient id="edge" x2=".05" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".17" stop-color="#ffffff" stop-opacity=".82"/>
+      <stop offset=".65" stop-color="#ffffff" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".56"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="1024" height="1024"
+            filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dy="20" stdDeviation="22" flood-color="#211e1a" flood-opacity=".2"/>
+      <feDropShadow dy="4" stdDeviation="4.5" flood-color="#1e1a14" flood-opacity=".13"/>
+    </filter>
+    <filter id="relief" x="-.3" y="-.3" width="1.6" height="1.6" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#231f1a" flood-opacity=".15"/>
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1" flood-color="#231f1a" flood-opacity=".18"/>
+    </filter>
+    <linearGradient id="cap" x1=".05" y1=".08" x2=".89" y2=".93">
+      <stop stop-color="#47484b"/>
+      <stop offset=".45" stop-color="#2c2d30"/>
+      <stop offset="1" stop-color="#1d1e21"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#252629"/>
+      <stop offset=".54" stop-color="#151618"/>
+      <stop offset="1" stop-color="#090a0d"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="1" x2=".91" y2=".04">
+      <stop stop-color="#111215"/>
+      <stop offset=".58" stop-color="#1e1f22"/>
+      <stop offset="1" stop-color="#2c2d30"/>
+    </linearGradient>
+    <!-- The three facets use the same dimensions and spacing as public/mark.svg. -->
+    <path id="top" d="M2 9 17 .7 32 9 17 17.3Z"/>
+    <path id="left" d="M2 12 15.7 19.6V35L2 27.3Z"/>
+    <path id="right" d="m18.3 19.6 13.7-7.6v7.2l-13.7 7.6Z"/>
+    <g id="symbol" stroke-linejoin="round" stroke-width=".32">
+      <use xlink:href="#top" fill="url(#cap)" stroke="url(#cap)"/>
+      <use xlink:href="#left" fill="url(#spine)" stroke="url(#spine)"/>
+      <use xlink:href="#right" fill="url(#fold)" stroke="url(#fold)"/>
+    </g>
+  </defs>
+  <use xlink:href="#tile" fill="url(#rim)" stroke="#484238" stroke-opacity=".16" stroke-width="2" filter="url(#shadow)"/>
+  <use xlink:href="#tile" transform="translate(6.144 3.144) scale(.988)"
+       fill="url(#porcelain)" stroke="url(#edge)" stroke-width="4"/>
+  <g filter="url(#relief)">
+    <use xlink:href="#symbol" transform="translate(233 218) scale(17.1)"/>
+  </g>
+</svg>

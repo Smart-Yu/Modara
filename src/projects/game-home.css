@@ -1,0 +1,214 @@
+.game-feature {
+  position: relative;
+}
+.game-open {
+  height: clamp(185px, min(23cqw, 27dvh), 275px);
+  background: linear-gradient(108deg, color-mix(in srgb, var(--accent-soft) 45%, var(--soft)), #d3e6de);
+  padding-right: 0;
+}
+.game-open .first-copy {
+  z-index: 1;
+  max-width: 43%;
+  gap: 7px;
+  font-size: 13px;
+}
+.feature-type {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.game-open .first-copy b {
+  font-size: clamp(28px, 3.6cqw, 42px);
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.35;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.game-open .first-copy strong {
+  background: var(--accent);
+  color: var(--paper);
+  padding: 9px 16px;
+  gap: 14px;
+  border-radius: var(--radius);
+}
+.feature-models {
+  position: absolute;
+  right: 3%;
+  width: 60%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.feature-models img {
+  position: absolute;
+  top: 52%;
+  left: 22%;
+  transform: translate(-50%, -50%);
+  height: 102%;
+  filter: brightness(1.065);
+  mix-blend-mode: multiply;
+  transition: top 250ms var(--ease);
+}
+.feature-models img:nth-child(2) {
+  left: 52%;
+  height: 119%;
+  top: 51%;
+}
+.feature-models img:nth-child(3) {
+  left: 80%;
+  height: 67%;
+  top: 64%;
+}
+.game-open:hover .feature-models img {
+  margin-top: -2px;
+}
+.game-feature .home-menu {
+  top: 10px;
+  right: 10px;
+  bottom: auto;
+  color: #345947;
+}
+.game-groups {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.game-groups:has(> :nth-child(4)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.game-groups .cover-stage {
+  aspect-ratio: 2.08;
+  max-height: 240px;
+}
+.group-label {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+  gap: 10px;
+  padding-inline: 3px;
+}
+.group-label b {
+  font-size: 16px;
+  font-weight: 600;
+}
+.group-label small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.group-label svg {
+  margin-left: auto;
+  color: var(--muted);
+}
+.home-open:hover .group-label,
+.home-open:hover .group-label svg {
+  color: var(--accent);
+}
+.legacy-samples {
+  margin: 24px 0;
+  color: var(--secondary);
+}
+.legacy-samples summary {
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.game-home + .project-shelf {
+  margin-top: 24px;
+}
+@container (max-width:800px) {
+  .game-open {
+    height: 168px;
+  }
+  .game-open .first-copy {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .feature-models {
+    right: 0;
+  }
+  .game-open .first-copy strong {
+    margin-top: 6px;
+    padding: 7px 12px;
+  }
+}
+
+/* Keep both props together even on ultrawide displays. */
+.game-groups .cover-stage.size-2 .poster:first-child {
+  left: 33%;
+  height: 111%;
+  bottom: -5%;
+  translate: -50% 0;
+}
+.game-groups .cover-stage.size-2 .poster:nth-child(2) {
+  right: auto;
+  left: 71%;
+  height: 86%;
+  bottom: 1%;
+  translate: -50% 0;
+}
+[data-skin='dark'] .game-open {
+  background: linear-gradient(106deg, #243e37 0%, #314f46 33%, #c2d8d1 51%, #e0ece4);
+}
+[data-skin='dark'] .game-open .first-copy {
+  max-width: 37%;
+}
+.game-open .first-copy strong {
+  color: var(--on-accent);
+}
+@container (min-width:1450px) {
+  .feature-models {
+    right: 7%;
+    max-width: 850px;
+  }
+}
+
+.feature-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+  white-space: nowrap;
+}
+.game-open .feature-links strong {
+  margin: 0;
+}
+.feature-enter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.feature-asset {
+  position: relative;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--paper) 48%, transparent);
+}
+.feature-asset:hover {
+  background: var(--paper);
+}
+@container (max-width:800px) {
+  .feature-links {
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .feature-asset {
+    font-size: 12px;
+    padding: 7px;
+    gap: 5px;
+  }
+}
+.feature-models img:only-child {
+  left: 54%;
+  height: 118%;
+}
+.game-groups:has(> :nth-child(5)) {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}

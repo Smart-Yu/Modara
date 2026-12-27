@@ -1,0 +1,20 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.glb binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.icns binary
+*.blend binary
+*.fbx binary
+*.3ds binary
+*.webp binary
+# Preserve exported sample geometry byte for byte on every platform.
+assets/**/*.ma binary
+assets/**/*.obj binary
+
+# Exclude internal files from source archives as a second precaution.
+/docs/** export-ignore
+/DESIGN.md export-ignore
+/.local-backups/** export-ignore

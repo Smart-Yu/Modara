@@ -1,0 +1,38 @@
+[package]
+name = "forma"
+version = "1.0.0"
+description = "Modara 本地三维资产工作台"
+authors = ["Modara"]
+edition = "2021"
+publish = false
+build = "build.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+dirs = "7"
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+rfd = "0.15"
+notify = "8"
+sha2 = "0.11"
+cfb = "0.14.0"
+png = "0.18.1"
+flate2 = "1"
+ruzstd = { version = "0.8", default-features = false, features = ["std"] }
+ufbx = "0.11.8"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2",features=["Win32_UI_WindowsAndMessaging","Win32_System_Threading","Win32_Foundation","Win32_Storage_FileSystem","Win32_System_WindowsProgramming"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+opt-level = 2
+strip = "symbols"
+codegen-units = 16

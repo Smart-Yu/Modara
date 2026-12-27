@@ -1,0 +1,72 @@
+{
+  "name": "松间小屋",
+  "description": "建筑可视化练习。按建筑外观、室内陈设、家具和景观核对交付模型。",
+  "workflow": "architecture",
+  "assets": [
+    {
+      "name": "林间木屋",
+      "tags": ["建筑外观"],
+      "favorite": true,
+      "cover": "samples/cabin.jpg",
+      "files": [
+        {
+          "source": "samples/cabin.glb",
+          "path": "建筑外观/林间木屋.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "休闲椅",
+      "tags": ["家具"],
+      "favorite": true,
+      "cover": "samples/chair.jpg",
+      "files": [
+        {
+          "source": "samples/chair.glb",
+          "path": "家具/休闲椅.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "阅读灯",
+      "tags": ["室内"],
+      "favorite": false,
+      "cover": "samples/lamp.jpg",
+      "files": [
+        {
+          "source": "samples/lamp.glb",
+          "path": "室内/阅读灯.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "陈设花器",
+      "tags": ["室内"],
+      "favorite": false,
+      "cover": "samples/vase.jpg",
+      "files": [
+        {
+          "source": "samples/vase.glb",
+          "path": "室内/陈设花器.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "庭院盆景",
+      "tags": ["景观"],
+      "favorite": false,
+      "cover": "samples/bonsai.jpg",
+      "files": [
+        {
+          "source": "samples/bonsai.glb",
+          "path": "景观/庭院盆景.glb",
+          "role": "export"
+        }
+      ]
+    }
+  ]
+}

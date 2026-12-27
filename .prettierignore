@@ -1,0 +1,13 @@
+.tools
+.build
+dist
+artifacts
+coverage
+src-tauri/gen
+src-tauri/target
+package-lock.json
+Forma-data
+*.WebView2
+docs/
+DESIGN.md
+.local-backups/

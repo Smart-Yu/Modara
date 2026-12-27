@@ -1,0 +1,162 @@
+{
+  "name": "雾林远征",
+  "description": "第三章 · 迷雾森林。角色、场景和交互道具的制作与入库检查。",
+  "workflow": "game",
+  "assets": [
+    {
+      "name": "赤焰骑士",
+      "tags": ["角色", "主角"],
+      "favorite": false,
+      "cover": "game/knight.webp",
+      "files": [
+        {
+          "source": "game/knight.glb",
+          "path": "角色/赤焰骑士.glb",
+          "role": "export"
+        },
+        {
+          "source": "knight/Knight_Source.obj",
+          "path": "角色/赤焰骑士/Knight_Source.obj",
+          "role": "source"
+        },
+        {
+          "source": "knight/Knight_High.glb",
+          "path": "角色/赤焰骑士/Knight_High.glb",
+          "role": "high"
+        },
+        {
+          "source": "knight/Knight_Low.glb",
+          "path": "角色/赤焰骑士/Knight_Low.glb",
+          "role": "low"
+        },
+        {
+          "source": "knight/T_Knight_BaseColor.png",
+          "path": "角色/赤焰骑士/T_Knight_BaseColor.png",
+          "role": "texture"
+        },
+        {
+          "source": "knight/T_Knight_ORM.png",
+          "path": "角色/赤焰骑士/T_Knight_ORM.png",
+          "role": "texture"
+        }
+      ]
+    },
+    {
+      "name": "星辉法师",
+      "tags": ["角色", "主角"],
+      "favorite": true,
+      "cover": "game/mage.webp",
+      "files": [
+        {
+          "source": "game/mage.glb",
+          "path": "角色/星辉法师.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "嫩芽史莱姆",
+      "tags": ["角色", "野怪"],
+      "favorite": false,
+      "cover": "game/slime.webp",
+      "files": [
+        {
+          "source": "game/slime.glb",
+          "path": "角色/嫩芽史莱姆.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "符石守卫",
+      "tags": ["角色", "精英怪"],
+      "favorite": false,
+      "cover": "game/golem.webp",
+      "files": [
+        {
+          "source": "game/golem.glb",
+          "path": "角色/符石守卫.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "遗迹传送门",
+      "tags": ["场景", "关卡"],
+      "favorite": true,
+      "cover": "game/ruins.webp",
+      "files": [
+        {
+          "source": "game/ruins.glb",
+          "path": "场景/遗迹传送门.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "林地哨塔",
+      "tags": ["场景", "建筑"],
+      "favorite": false,
+      "cover": "game/tower.webp",
+      "files": [
+        {
+          "source": "game/tower.glb",
+          "path": "场景/林地哨塔.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "针叶松林",
+      "tags": ["场景", "植被"],
+      "favorite": false,
+      "cover": "game/pine.webp",
+      "files": [
+        {
+          "source": "game/pine.glb",
+          "path": "场景/针叶松林.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "鎏金宝箱",
+      "tags": ["道具", "交互物"],
+      "favorite": false,
+      "cover": "game/chest.webp",
+      "files": [
+        {
+          "source": "game/chest.glb",
+          "path": "道具/鎏金宝箱.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "霜蓝长剑",
+      "tags": ["道具", "武器"],
+      "favorite": true,
+      "cover": "game/sword.webp",
+      "files": [
+        {
+          "source": "game/sword.glb",
+          "path": "道具/霜蓝长剑.glb",
+          "role": "export"
+        }
+      ]
+    },
+    {
+      "name": "生命药剂",
+      "tags": ["道具", "消耗品"],
+      "favorite": false,
+      "cover": "game/potion.webp",
+      "files": [
+        {
+          "source": "game/potion.glb",
+          "path": "道具/生命药剂.glb",
+          "role": "export"
+        }
+      ]
+    }
+  ]
+}

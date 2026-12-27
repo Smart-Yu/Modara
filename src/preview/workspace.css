@@ -1,0 +1,524 @@
+/* Keep the working model visible while browsing its source files and metadata. */
+.fd-backdrop {
+  padding: 0;
+  background: var(--paper);
+}
+.fd-dialog {
+  --fd-padding: clamp(16px, 1.48vw, 24px);
+  --fd-rail: clamp(185px, 16.6vw, 254px);
+  --fd-meta: clamp(274px, 23vw, 350px);
+  --fd-shelf: clamp(169px, 22.9dvh, 228px);
+  display: grid;
+  grid-template-columns: var(--fd-rail) minmax(0, 1fr) var(--fd-meta);
+  grid-template-rows: 58px minmax(0, 1fr) var(--fd-shelf);
+  grid-template-areas: 'header header header' 'tree view info' 'tree dock info';
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+.fd-dialog.no-tree {
+  --fd-rail: 0px;
+}
+.fd-dialog .fd-preview {
+  grid-area: view;
+}
+.fd-dialog .fd-side {
+  grid-area: info;
+}
+.asset-header {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  grid-area: header;
+  color: var(--muted);
+}
+.asset-header > i,
+.fd-format i {
+  width: 1px;
+  height: 16px;
+  background: var(--edge);
+  margin: 0 7px;
+}
+.asset-header > span,
+.asset-header > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 23vw;
+}
+.asset-header > strong {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+}
+.asset-header .fd-navigate {
+  position: static;
+  border: none;
+  gap: 3px;
+}
+.asset-header .fd-icon,
+.asset-header .plain {
+  flex: none;
+}
+.asset-header .detail-back {
+  color: var(--ink);
+}
+.fd-dialog .fd-format {
+  top: 16px;
+  left: 18px;
+  letter-spacing: 0;
+  font-weight: 500;
+  height: 30px;
+  box-shadow: 0 1px 4px #2221;
+  border: 0;
+}
+.fd-format i {
+  margin: 0 3px;
+  height: 12px;
+}
+.asset-stage-title {
+  position: absolute;
+  right: 18px;
+  top: 21px;
+  pointer-events: none;
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 48%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.asset-stage-title b {
+  font-weight: 500;
+  color: var(--accent);
+  margin-right: 8px;
+}
+.fd-dialog .fv-picture {
+  padding: 58px 24px 72px;
+}
+.fd-dialog .fv-viewer:fullscreen .fv-picture {
+  padding: 18px;
+}
+.asset-tree {
+  grid-area: tree;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+}
+.asset-tree-title,
+.asset-tree label,
+.branch-name,
+.branch-asset,
+.asset-dock-head,
+.asset-code {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.asset-tree-title {
+  margin: 19px 18px 14px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.asset-tree-title svg {
+  color: var(--secondary);
+}
+.asset-tree small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: auto;
+}
+.asset-tree label {
+  height: 32px;
+  flex: none;
+  background: var(--soft);
+  padding-inline: 10px;
+  color: var(--muted);
+  border-radius: var(--radius);
+  margin: 0 14px 10px;
+}
+.asset-tree label:focus-within {
+  outline: 1px solid var(--focus);
+}
+.asset-tree input {
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  font-size: 12px;
+  color: var(--ink);
+}
+.asset-tree-content {
+  min-height: 0;
+  overflow: auto;
+  padding: 0 11px 16px;
+  flex: 1;
+}
+.asset-branch + .asset-branch {
+  margin-top: 11px;
+}
+.branch-name,
+.branch-asset {
+  justify-content: flex-start;
+  width: 100%;
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+.branch-name {
+  padding: 0 9px 0 5px;
+  gap: 6px;
+  min-height: 33px;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.branch-name svg {
+  color: var(--muted);
+}
+.branch-name[aria-expanded='false'] svg {
+  transform: rotate(-90deg);
+}
+.branch-asset {
+  height: 49px;
+  padding: 5px 10px 5px 8px;
+  font-size: 13px;
+  gap: 10px;
+  margin-block: 2px;
+  text-align: left;
+}
+.branch-asset span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.branch-name:hover,
+.branch-asset:hover {
+  background: var(--soft);
+}
+.branch-asset[aria-current='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.branch-asset > svg {
+  margin-left: auto;
+}
+.branch-asset .poster {
+  width: 43px;
+  height: 36px;
+  border-radius: 6px;
+  flex: none;
+}
+.branch-asset .poster .miss,
+.branch-asset .format-cover svg {
+  display: none;
+}
+.branch-asset .poster .format-cover {
+  font-size: 10px;
+}
+.rail-empty {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.asset-dock {
+  grid-area: dock;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: 0 20px;
+}
+.asset-dock-head {
+  flex: none;
+  height: clamp(42px, 6dvh, 56px);
+  gap: 19px;
+}
+.asset-dock-head button {
+  height: 100%;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.asset-dock-head button[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.asset-dock-head button[aria-pressed='true'] svg {
+  color: var(--accent);
+}
+.asset-dock-head small {
+  font-weight: 500;
+  background: var(--soft);
+  font-size: 11px;
+  min-width: 18px;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.asset-dock-head button[aria-pressed='true'] small {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.asset-dock-head .manage-asset {
+  color: var(--accent);
+  font-weight: 550;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+}
+.asset-dock-head .manage-asset:hover {
+  background: var(--accent-soft);
+}
+.asset-strip {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  padding: 2px 2px 12px;
+}
+.asset-file,
+.asset-add {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-width: 0;
+  flex: 0 0 clamp(100px, calc((100% - 50px) / 6), 162px);
+  gap: 0;
+  text-align: left;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.asset-file .poster {
+  height: calc(100% - 45px);
+  width: 100%;
+  flex: none;
+  aspect-ratio: auto;
+  border-radius: var(--radius);
+}
+.asset-file .poster img {
+  object-fit: contain;
+}
+.asset-file .poster .miss {
+  font-size: 10px;
+  gap: 3px;
+}
+.asset-file .poster .miss svg {
+  width: 14px;
+  height: 14px;
+}
+.asset-file .poster .format-cover {
+  font-size: 10px;
+  gap: 3px;
+}
+.asset-file .poster .format-cover svg {
+  width: 23px;
+  height: 23px;
+}
+.asset-file:hover .poster img {
+  transform: scale(1.04);
+}
+.asset-file[aria-pressed='true'] .poster:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: inherit;
+}
+.asset-file > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 550;
+  font-size: 13px;
+  margin: 6px 2px 0;
+}
+.asset-file[aria-pressed='true'] > span {
+  color: var(--accent);
+}
+.asset-file > span b {
+  font-size: 10px;
+  line-height: 15px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 0 5px;
+  font-weight: 550;
+}
+.asset-file > small {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  margin: 1px 2px 0;
+}
+.asset-add {
+  height: calc(100% - 45px);
+  font-size: 12px;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  gap: 3px;
+  border: 1px dashed var(--edge);
+  border-radius: var(--radius);
+}
+.asset-add:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+.asset-code {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+}
+.fd-info .fd-geometry {
+  gap: 6px;
+  justify-content: space-between;
+}
+.fd-info .fd-geometry dt {
+  font-size: 11px;
+}
+.fd-info .fd-geometry dd {
+  font-size: 15px;
+}
+.fd-info .fd-properties dl {
+  font-size: 12px;
+  gap: 8px 12px;
+  margin-top: 11px;
+}
+.fd-info .fd-name button {
+  font-size: 21px;
+  letter-spacing: 0;
+}
+.fd-info .fd-tags {
+  margin-top: 9px;
+}
+.fd-info .fd-tag {
+  height: 23px;
+}
+.fd-info .asset-category select {
+  max-width: 65%;
+}
+.fd-info .fd-path textarea {
+  padding: 8px;
+  max-height: 88px;
+}
+.fd-info .game-stats {
+  padding-top: 0;
+}
+.fd-dialog .fd-actions button {
+  font-size: 12px;
+  gap: 5px;
+}
+@media (max-width: 1180px) {
+  .fd-dialog {
+    --fd-rail: 186px;
+    --fd-meta: 274px;
+    --fd-padding: 15px;
+  }
+  .asset-dock {
+    padding-inline: 13px;
+  }
+  .asset-strip {
+    gap: 7px;
+  }
+  .asset-file,
+  .asset-add {
+    flex-basis: clamp(85px, calc((100% - 35px) / 6), 135px);
+  }
+  .asset-header {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .asset-header > span {
+    max-width: 16vw;
+  }
+  .asset-tree label {
+    margin-inline: 10px;
+  }
+  .asset-tree-content {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 1020px) {
+  .fd-dialog {
+    --fd-rail: 168px;
+    --fd-meta: 258px;
+    --fd-padding: 13px;
+  }
+  .asset-dock-head {
+    gap: 10px;
+  }
+  .asset-dock-head button {
+    font-size: 12px;
+  }
+  .asset-header .fd-icon {
+    width: 29px;
+  }
+  .branch-asset {
+    height: 42px;
+    gap: 6px;
+  }
+  .branch-asset .poster {
+    width: 35px;
+    height: 28px;
+  }
+  .asset-file > span {
+    font-size: 12px;
+  }
+  .asset-strip .asset-file > small {
+    font-size: 10.5px;
+  }
+  .asset-stage-title {
+    font-size: 11px;
+  }
+}
+@media (max-height: 740px) {
+  .fd-dialog {
+    grid-template-rows: 48px minmax(0, 1fr) 146px;
+  }
+  .asset-dock-head {
+    height: 38px;
+  }
+  .asset-strip {
+    padding-bottom: 7px;
+  }
+  .asset-file .poster,
+  .asset-add {
+    height: calc(100% - 42px);
+  }
+  .asset-file > span {
+    margin-top: 4px;
+  }
+  .fd-dialog .fd-actions {
+    padding-block: 10px;
+  }
+  .fd-dialog .fd-format {
+    left: 12px;
+    top: 11px;
+  }
+  .asset-stage-title {
+    top: 17px;
+    right: 12px;
+  }
+  .asset-tree-title {
+    margin: 12px 13px;
+  }
+  .fd-dialog .fv-tools {
+    bottom: 12px;
+  }
+}

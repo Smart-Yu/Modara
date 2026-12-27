@@ -1,0 +1,78 @@
+// Named slots let translators reorder text without modifying user-provided values.
+export const phrases = {
+  openProject: ['打开项目 {name}', 'Open project {name}'],
+  restoreProject: ['恢复项目 {name}', 'Restore project {name}'],
+  options: ['{name}的选项', 'Options for {name}'],
+  projectOptions: ['{name}的项目选项', 'Project options for {name}'],
+  folderOptions: ['{name}的目录选项', 'Folder options for {name}'],
+  more: ['{name}的更多操作', 'More actions for {name}'],
+  browse: ['浏览{kind}', 'Browse {kind}'],
+  scanned: ['扫描完成，跳过 {items}', 'Scan complete. Skipped {items}.'],
+  imported: ['项目中有 {assets}', 'Project now contains {assets}.'],
+  skipped: ['，跳过 {items}', ' Skipped {items}.'],
+  archived: ['已归档「{name}」，可在已归档中恢复', 'Archived “{name}”. Restore it from Archived.'],
+  fav: ['已收藏 {models}', 'Added {models} to favorites.'],
+  unfav: ['已取消收藏 {models}', 'Removed {models} from favorites.'],
+  offline: [
+    '有 {folders}离线，已保留索引。重新连接磁盘后按 F5 刷新。',
+    'Offline folders · {folders}. Reconnect the drive and press F5. The index is preserved.',
+  ],
+  removeFile: [
+    '从「{project}」移除 {name} 的索引和标签。原文件会保留在磁盘上。',
+    'Remove the index entry and tags for “{name}” from “{project}”? The original file will stay on disk.',
+  ],
+  ungroup: ['解除「{name}」的归组？', 'Ungroup “{name}”?'],
+  ungroupFiles: [
+    '原有的 {files}保留在原位置。模型恢复各自的名称、标签和制作信息，独立贴图仍可在「文件归组」中选择。',
+    'All {files} stay in place. Each model keeps its own name, tags and details. Individual textures will still be available under Group files.',
+  ],
+  fileRole: ['{name} 的文件用途', 'File role for {name}'],
+  unavailable: [
+    '有 {files}缺失或离线，仍会保留关联。',
+    'Missing or offline · {files}. Links will be kept.',
+  ],
+  missing: ['{files}缺失或离线，关联已保留。', 'Missing or offline · {files}. Links are preserved.'],
+  linkedMissing: ['{files}缺失或离线', 'Missing or offline · {files}'],
+  selected: ['已选 {assets}', 'Selected · {assets}'],
+  favorites: ['已收藏 {n} 个', 'Favorites · {n}'],
+  missingCount: ['{n} 个缺失', '{n} missing'],
+  missingTextures: ['{first} 等 {n} 张', '{first} and others ({n} total)'],
+  texture: ['内嵌贴图 {index} · {usage}', 'Embedded texture {index} · {usage}'],
+  geometry: [
+    '无法加载几何文件 · {name}，请检查文件及 192 MB 外部预览上限',
+    'Couldn’t load geometry · {name}. Check the file and the 192 MB external preview limit.',
+  ],
+  deliveryFile: ['请先关联可用的 {format} 导出件。', 'Link a valid {format} export first.'],
+  versionFile: ['{label}文件', '{label} file'],
+  statusPath: ['{status}路径', '{status} paths'],
+  folderStatus: [
+    '只更新「{name}」中的路径。磁盘原件、资产分组和已保存的版本都会保留。',
+    'Only paths in “{name}” will change. Original files, groups and saved versions will be kept.',
+  ],
+  cleaned: ['已清理 {previews}，共 {size}', 'Removed {previews} ({size}).'],
+  confirmClean: [
+    '将删除 {previews}（{size}），保留原件和全部版本。',
+    'Remove {previews} ({size})? Original files and saved versions will be kept.',
+  ],
+  stale: ['过期预览 · {n} 个，{size}', 'Stale previews · {n}, {size}'],
+  removeProject: [
+    '将移除「{name}」的 {assets}及其归组信息，包含 {favorites} 条收藏和 {tagged} 条已标记记录。磁盘原件和其他项目中的引用不会改变。',
+    'Remove {assets} and their groups from “{name}”? Favorites · {favorites}. Tagged entries · {tagged}. Files on disk and references in other projects will stay intact.',
+  ],
+  archive: [
+    '「{name}」将暂停目录监听，并从全局检索和统计中隐藏。所有文件和整理记录都会保留，可从「已归档」中恢复。',
+    '“{name}” will stop watching folders and no longer appear in global search or totals. All files and project records are preserved. You can restore it from Archived.',
+  ],
+  received: ['已从系统收到 {items} · {path}', 'Received {items} · {path}'],
+  disconnect: [
+    '有 {files}仅由此目录覆盖。其他目录中的引用不受影响，磁盘原件会保留。',
+    'Only this folder tracks {files}. Disconnecting it preserves original files and references from other folders.',
+  ],
+  dropEntries: [
+    '确认后将从项目移除这 {count} 条索引及其整理记录。',
+    'Index entries to remove, including their metadata · {count}.',
+  ],
+  stats: ['模型 {models} · 项目 {projects}', 'Models {models} · Projects {projects}'],
+  setFormat: ['按格式筛选，当前{format}', 'Filter by format, currently {format}'],
+  sortBy: ['排序，当前{sort}', 'Sort by {sort}'],
+} as const

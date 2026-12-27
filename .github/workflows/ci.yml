@@ -1,0 +1,59 @@
+name: Desktop
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Check and build on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install native Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: rustup override set stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run test:tools
+      - run: node tests/check-perf.mjs --self-test
+      - run: npm run check
+      - run: npm run build:native
+      - name: Exercise the packaged Windows client
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./scripts/package-win.ps1
+          $version = (Get-Content -LiteralPath package.json -Raw | ConvertFrom-Json).version
+          $client = "artifacts/Modara-$version-windows-x64/Modara.exe"
+          foreach ($suite in 'test:win:entries','test:win:languages','test:win','test:win:assets','test:win:gallery','test:win:modes','test:win:studio','test:win:lifecycle','test:win:single') {
+            npm run $suite -- -Exe $client
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: Modara-windows-x64
+          path: |
+            artifacts/Modara-*-windows-x64.zip
+            artifacts/Modara-*-windows-x64.zip.sha256
+          if-no-files-found: error

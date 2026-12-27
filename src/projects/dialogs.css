@@ -1,0 +1,481 @@
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: var(--scrim);
+}
+
+.dialog {
+  --pad: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  width: min(428px, 94vw);
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  padding: var(--pad);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-dialog);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog {
+    animation: open-dialog 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+@keyframes open-dialog {
+  from {
+    opacity: 0.6;
+    transform: translateY(6px);
+  }
+}
+
+.dialog h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+
+.dialog h2 > svg {
+  color: var(--accent);
+}
+
+.dialog.remove h2 > svg {
+  color: var(--danger);
+}
+
+.dialog p {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.project-dialog.about {
+  width: min(546px, 94vw);
+}
+.project-dialog.about h2 {
+  margin-bottom: 10px;
+}
+.project-dialog.about h2 small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.library-space {
+  --projects: var(--accent);
+  --versions: #779dc8;
+  --exports: #ba9263;
+  --database: #9889bb;
+  --preview: #99b8b8;
+}
+.ls-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ls-heading strong {
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.ls-refresh {
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  align-self: center;
+  border-radius: var(--radius-sm);
+}
+.ls-refresh:hover {
+  background: var(--hover);
+}
+.ls-path {
+  user-select: text;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.ls-track {
+  display: flex;
+  height: 8px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 15px 0 9px;
+  background: var(--line);
+}
+.ls-managed {
+  background: var(--projects);
+}
+.ls-versions {
+  background: var(--versions);
+}
+.ls-deliveries {
+  background: var(--exports);
+}
+.ls-index {
+  background: var(--database);
+}
+.ls-previews {
+  background: var(--preview);
+}
+.library-space dl {
+  margin: 0 0 10px;
+}
+.library-space dl > div {
+  display: grid;
+  grid-template-columns: 134px 1fr auto;
+  align-items: center;
+  min-height: 29px;
+}
+.library-space dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+}
+.library-space dt span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.library-space dd {
+  margin: 0;
+}
+.library-space dd:first-of-type {
+  color: var(--muted);
+  font-size: 12px;
+}
+.library-space p {
+  font-size: 12px;
+}
+.library-space p[role='alert'] {
+  color: var(--danger);
+}
+.ls-clean {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--secondary);
+  font-size: 12px;
+}
+.ls-clean span {
+  flex: 1;
+}
+.ls-clean.confirming span {
+  color: var(--ink);
+}
+.project-dialog.about .dialog-actions {
+  margin-top: 16px;
+}
+.project-dialog.about details {
+  margin-top: 10px;
+  font-size: 12px;
+}
+.project-dialog.about summary {
+  cursor: pointer;
+  color: var(--accent);
+  width: fit-content;
+}
+.project-dialog.about details p {
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.project-dialog p + p {
+  margin-top: 12px;
+}
+
+.project-dialog kbd {
+  font: inherit;
+  font-size: 12px;
+  padding: 0 4px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.project-dialog label {
+  display: block;
+  font-weight: 550;
+  margin-bottom: 6px;
+}
+
+.project-dialog input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.project-dialog input:focus {
+  border-color: var(--focus);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--paper);
+}
+
+.project-dialog input + p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.dialog-actions .action {
+  min-width: 72px;
+}
+
+.dialog.report {
+  display: flex;
+  flex-direction: column;
+  width: min(656px, 94vw);
+  max-height: min(86dvh, 768px);
+  padding: 16px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.report h2 {
+  margin: 0;
+  padding-inline: var(--pad) 16px;
+}
+
+.report h2 button {
+  margin-left: auto;
+}
+
+.report .report-scope {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--muted);
+  padding-inline: var(--pad);
+}
+
+.report-scope span,
+.report-results strong,
+.report-results small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.report .summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px var(--pad) 4px;
+  padding: 12px 0;
+  color: var(--secondary);
+  background: var(--soft);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.report .summary b {
+  color: var(--ink);
+  margin-left: 4px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.report-results {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px calc(var(--pad) - 8px);
+  scroll-padding-block: 8px;
+}
+
+.report-results section + section {
+  margin-top: 16px;
+}
+
+.report-results h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 8px 4px;
+}
+
+.report-results button {
+  width: 100%;
+  text-align: left;
+  padding: 8px;
+  color: var(--muted);
+  gap: 12px;
+  border-radius: var(--radius-sm);
+}
+
+.report-results button:is(:hover, :focus-visible) {
+  color: var(--accent);
+  background: var(--soft);
+}
+
+.report-results button:active {
+  background: var(--accent-soft);
+}
+
+.report-results button span {
+  flex: 1;
+  min-width: 0;
+}
+
+.report-results strong {
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.report-results small {
+  direction: rtl;
+  text-align: left;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.report-results em {
+  display: block;
+  font-style: normal;
+  color: var(--danger);
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.report-results .report-clear {
+  display: flex;
+  gap: 8px;
+  padding: 12px 8px;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.report .report-note {
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  padding: 12px var(--pad) 16px;
+}
+
+@media (max-width: 480px) {
+  .dialog {
+    --pad: 16px;
+  }
+
+  .report .summary b {
+    display: block;
+    margin-left: 0;
+  }
+}
+
+.project-options :is(select, textarea) {
+  font: inherit;
+  color: var(--ink);
+  background: var(--soft);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  width: 100%;
+  border: 1px solid var(--edge);
+  resize: vertical;
+}
+.project-options :is(select, textarea):focus {
+  outline: 2px solid var(--focus);
+}
+.project-options label,
+.project-options select + p {
+  margin-top: 14px;
+}
+.project-options .keep-ref {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.keep-ref input {
+  width: 16px;
+  height: 16px;
+}
+.project-options .critical {
+  color: var(--danger);
+}
+.duplicate-info {
+  background: var(--alert-bg);
+  padding: 12px;
+  border-radius: var(--radius);
+  color: var(--alert);
+  margin: 10px 0;
+}
+.duplicate-info p {
+  font-size: 12px;
+}
+
+.tree-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-left: auto;
+}
+.sidenav .folder-tree .tree-add button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: 25px;
+  height: 25px;
+  border-radius: 5px;
+}
+.sidenav .folder-tree .tree-add button:hover {
+  background: var(--rail-hover);
+  color: var(--rail-strong);
+}
+.folder-dialog .folder-label {
+  margin-top: 18px;
+}
+.folder-dialog select {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--soft);
+  padding: 7px 8px;
+  margin-bottom: 6px;
+}
+.folder-dialog p.folder-target {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  word-break: break-all;
+  text-wrap: wrap;
+}
+.folder-target b {
+  color: var(--accent);
+}
+.folder-dialog p[role='alert'] {
+  color: var(--danger);
+}

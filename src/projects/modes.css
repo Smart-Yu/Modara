@@ -1,0 +1,51 @@
+.mode-picker {
+  border: 0;
+  margin: 17px 0 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.mode-picker legend {
+  padding: 0;
+  font-weight: 550;
+  margin-bottom: 8px;
+}
+.mode-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.project-dialog .mode-choices label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  margin: 0;
+  cursor: pointer;
+  color: var(--secondary);
+}
+.project-dialog .mode-choices label:hover {
+  background: var(--soft);
+}
+.project-dialog .mode-choices input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+}
+.project-dialog .mode-choices label:has(:checked) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.mode-choices label:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.mode-choices svg + svg {
+  margin-left: auto;
+}
